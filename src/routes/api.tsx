@@ -15,6 +15,7 @@ import themeRoutes from './api/theme';
 import chatRoutes from './api/chat';
 import websocketRotues from './api/websocket';
 import recordRoutes from './api/record';
+import teamRoutes from './api/team';
 
 const app = new Hono<AppEnv>();
 app.get('/home', async c => {
@@ -116,6 +117,7 @@ app.get('/judgement', async c => c.json((await c.env.db.prepare(`
 }>()).results.map(({ payload, user, operator, ...data }) => ({ payload: JSON.parse(payload), user: JSON.parse(user), operator: JSON.parse(operator), ...data }))));
 app.route('/file', fileRoutes);
 app.route('/theme', themeRoutes);
+app.route('/team', teamRoutes);
 app.get('/admin-list', async c => c.json((await c.env.db.prepare(`SELECT ${userInfoDatas} FROM users WHERE (permission & 4) == 4`).all()).results));
 app.post('/check-in', async c => {
     const currentUser = c.get('currentUser');
