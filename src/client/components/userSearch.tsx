@@ -63,10 +63,10 @@ export const UserSearch: FC<{
 			}, 300);
 		}} placeholder={tString('searchUsernameOrUid')} ref={usernameOrUidInputRef} />
 		&nbsp;
-		<div style={doNotDisplayCurrentChoice ? { display: 'none' } : {}}>
+		<span style={doNotDisplayCurrentChoice ? { display: 'none' } : {}}>
 			{t('currentChoice')}
 			<span ref={currentChoiceRef}>{value ? <User user={value} /> : t('none')}</span>
-		</div>
+		</span>
 		<div ref={selectorDivRef} style={{
 			position: 'absolute',
 			zIndex: 6,
