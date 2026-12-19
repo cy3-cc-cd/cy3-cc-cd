@@ -321,7 +321,8 @@ export default {
 	admin: {
 		name: '管理',
 		domainRenew: '域名续期',
-		ticketQuickReply: '工单快捷回复'
+		ticketQuickReply: '工单快捷回复',
+		accessLog: '访问日志'
 	},
 	error: {
 		somethingWentWrong: '出错了',
@@ -348,6 +349,12 @@ export default {
 		emailUsed: '此邮箱已被使用。',
 		verifyFailed: '验证失败',
 	},
+	http: {
+		ip: 'IP 地址',
+		method: '方法',
+		path: '路径',
+	},
+	guest: '游客',
 	id: '编号',
     title: '标题',
     content: '内容',
@@ -439,6 +446,8 @@ export default {
 	comment: '理由',
 	score: '分数',
 	time: '时间',
+	timeStart: '开始时间',
+	timeEnd: '结束时间',
 	memory: '空间',
 	unknown: '未知',
 	public: '公开',

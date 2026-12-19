@@ -96,6 +96,12 @@ app.use(async (c, next) => {
 		WHERE users.id = ?
 	`).bind(currentUser.id).first<themeBasicInfo>() : null) || defaultTheme);
 	c.set('shortLocale', c.get('language').split(/[_\-]/)[0] as supportedLanguagesShortCodeType);
+	c.executionCtx.waitUntil(c.env.db.prepare('INSERT INTO access_log (uid, ip, method, path) VALUES (?, ?, ?, ?)').bind(
+		currentUser?.id ?? null,
+		c.req.header('x-real-ip') ?? c.req.header('cf-connecting-ip') ?? c.req.header('x-forwarded-for') ?? null,
+		c.req.method,
+		c.req.path
+	).run());
 	console.log({
 		customLog: {
 			logType: 'Custom Log',

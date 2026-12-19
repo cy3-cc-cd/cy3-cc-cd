@@ -252,6 +252,18 @@ td {
 }
 
 /* Forms & Interactive */
+.unstyled-input {
+	padding: 0;
+	border: 0;
+	margin: 0;
+	background-color: unset;
+}
+
+.unstyled-input:focus {
+	box-shadow: unset;
+	outline: none;
+}
+
 button,
 input[type="submit"] {
 	padding: 5px;
@@ -282,7 +294,8 @@ button,
 select,
 .selector-main,
 .selector-option,
-input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"]) {
+.input,
+input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"], .unstyled-input) {
 	padding: 12px 16px;
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 	font-size: 16px;
@@ -294,13 +307,14 @@ input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [t
 button,
 select,
 .selector-main,
-input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"]) {
+.input,
+input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"], .unstyled-input) {
 	border-radius: 8px;
 	outline: none;
 	box-sizing: border-box;
 }
 
-input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"])::placeholder {
+input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"], .unstyled-input)::placeholder {
 	color: light-dark(#aaa, #777777);
 	opacity: 1;
 }
@@ -308,14 +322,14 @@ input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [t
 button:hover,
 select:hover,
 .selector-main:hover,
-input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"]):hover {
+input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"], .unstyled-input):hover {
 	border-color: light-dark(#c0c0c0, #555555);
 }
 
 button:focus,
 select:focus,
 .selector-main:focus,
-input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"]):focus {
+input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"], .unstyled-input):focus {
 	border-color: #4a90e2;
 	box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.15);
 }
@@ -323,7 +337,7 @@ input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [t
 button:disabled,
 select:disabled,
 option:disabled,
-input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"]):disabled {
+input:not([type="checkbox"], [type="color"], [type="hidden"], [type="image"], [type="radio"], [type="range"], .unstyled-input):disabled {
 	color: light-dark(#999999, #666666);
 	background-color: light-dark(#f5f5f5, #222222);
 	border-color: light-dark(#dddddd, #333333);

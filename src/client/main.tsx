@@ -166,7 +166,7 @@ const routes = defineRoutes(route => [
 	route('/chat', lazyPage(() => import('./pages/chat').then(module => module.Chat))),
 	route('/file/:path{.*}', lazyPage(() => import('./pages/file').then(module => module.File))),
 	route('/admin-list', lazyPage(() => import('./pages/adminList').then(module => module.AdminList))),
-	route('/admin/:section{home|domain-renew|check-in|ticket-quick-reply}?', () => <LayoutRoute loadLayout={() => import('./pages/admin/layout').then(module => module.AdminLayout)} resolvePage={location => {
+	route('/admin/:section{home|domain-renew|check-in|ticket-quick-reply|access-log}?', () => <LayoutRoute loadLayout={() => import('./pages/admin/layout').then(module => module.AdminLayout)} resolvePage={location => {
 		switch (location) {
 			case '/admin':
 			case '/admin/home':
@@ -177,6 +177,8 @@ const routes = defineRoutes(route => [
 				return () => import('./pages/admin/checkIn').then(module => module.AdminCheckIn);
 			case '/admin/ticket-quick-reply':
 				return () => import('./pages/admin/ticketQuickReply').then(module => module.AdminTicketQuickReply);
+			case '/admin/access-log':
+				return () => import('./pages/admin/accessLog').then(module => module.AdminAccessLog);
 			default:
 				return () => Promise.resolve(NotFound);
 		}

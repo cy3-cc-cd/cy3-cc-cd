@@ -10,7 +10,7 @@ export const UserSearch: FC<{
 	onChange?: () => void,
 	required?: boolean | undefined,
 	style?: CSSProperties | string | undefined,
-	value?: userInfo | undefined,
+	value?: number | userInfo | undefined,
 	doNotDisplayCurrentChoice?: boolean
 }> = ({ id, name, onChange, required, style, value, doNotDisplayCurrentChoice = false }) => {
 	const hiddenInputRef = useRef<HTMLInputElement>(null);
@@ -20,7 +20,7 @@ export const UserSearch: FC<{
 	let timeout = useRef<ReturnType<typeof setTimeout>>(null), requestId = 0;
 	useEffect(() => () => clearTimeout(timeout.current ?? undefined), []);
 	return <div style={style}>
-		<input type='hidden' id={id} name={name} ref={hiddenInputRef} required={required} value={value?.id} />
+		<input type='hidden' id={id} name={name} ref={hiddenInputRef} required={required} value={typeof value === 'number' ? value : value?.id} />
 		<input type='text' onInput={() => {
 			if (!selectorDivRef.current) {
 				return;

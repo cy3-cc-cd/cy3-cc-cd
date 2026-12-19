@@ -11,6 +11,44 @@ app.use('/*', async (c, next) => {
 	}
 	await next();
 });
+app.get('/access-log', async c => {
+	const { time_start, time_end, uid, ip, method, path, page: page_, perpage } = c.get('reqBody');
+	const page = Math.max(parseInt(page_ || '1') || 1, 1);
+	const perPage = Math.max(1, Math.min(parseInt(perpage || '20') || 20, 20));
+	return c.json({
+		log: ((await c.env.db.prepare(`
+			SELECT
+				l.created_at, l.ip, l.method, l.path,
+				CASE
+					WHEN l.uid IS NULL THEN NULL
+					ELSE json_object ( ${userInfoDatas.map(scheme => `'${scheme}', u.${scheme}`)} )
+				END AS user
+			FROM access_log l
+			LEFT JOIN users u ON l.uid = u.id
+			WHERE 1 = 1
+				${time_start ? 'AND l.created_at >= ?' : ''}
+				${time_end ? 'AND l.created_at <= ?' : ''}
+				${uid ? 'AND l.uid = ?' : ''}
+				${ip ? 'AND l.ip = ?' : ''}
+				${method ? 'AND l.method = ?' : ''}
+				${path ? 'AND l.path = ?' : ''}
+			ORDER BY l.created_at DESC
+			LIMIT ?
+			OFFSET ?
+		`).bind(...([time_start, time_end, uid, ip, method, path].filter(val => val)), perPage, perPage * (page - 1)).all<{ user: string | null, [attr: string]: unknown }>()).results).map(({ user, ...attr }) => ({ user: user ? JSON.parse(user) : null, ...attr })),
+		total: (await c.env.db.prepare(`
+			SELECT COUNT(*) AS total
+			FROM access_log
+			WHERE 1 = 1
+				${time_start ? 'AND created_at >= ?' : ''}
+				${time_end ? 'AND created_at <= ?' : ''}
+				${uid ? 'AND uid = ?' : ''}
+				${ip ? 'AND ip = ?' : ''}
+				${method ? 'AND method = ?' : ''}
+				${path ? 'AND path = ?' : ''}
+		`).bind(...([time_start, time_end, uid, ip, method, path].filter(val => val))).first<{ total: number }>())?.total
+	});
+});
 app.get('/domain-renew', async c => c.json(await (await fetch('https://api005.dnshe.com/index.php?m=domain_hub&endpoint=subdomains&action=renew', {
 	method: 'POST',
 	headers: {

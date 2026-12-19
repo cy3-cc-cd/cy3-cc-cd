@@ -7,6 +7,7 @@ import { toast } from "./toast";
 import { navigate } from "@w3cj/ruta";
 import { UserSearch } from "./userSearch";
 import type { userInfo } from "../../types";
+import { DatetimeInput } from "./datetimeInput";
 
 export const Form: FC<PropsWithChildren<{
 	[x: string]: any,
@@ -70,7 +71,7 @@ export const FormInput: FC<{
 	name?: string,
 	label?: string | JSX.Element,
 	required?: boolean,
-	type: 'button' | 'color' | 'date' | 'datetime-local' | 'email' | 'file' | 'image' | 'month' | 'number' | 'password' | 'radio' | 'range' | 'reset' | 'search' | 'tel' | 'text' | 'time' | 'url' | 'week',
+	type: 'button' | 'color' | 'date' | 'email' | 'file' | 'image' | 'month' | 'number' | 'password' | 'radio' | 'range' | 'reset' | 'search' | 'tel' | 'text' | 'time' | 'url' | 'week',
 	placeholder?: string,
 	autocomplete?: AutoFill,
 	onInput?: (event: InputEvent) => void,
@@ -91,7 +92,7 @@ export const FormUserSearch: FC<{
 	label?: string | JSX.Element,
 	required?: boolean,
 	onChange?: () => void,
-	value?: userInfo,
+	value?: number | userInfo,
 }> = ({ id, class: className, name, label, required, onChange = () => {}, value }) => <div style={{ height: '50px', position: 'relative' }} class={className}>
 	{label && <label for={id} style={{ position: 'absolute', left: '10px' }}><strong>{label}</strong></label>}
 	<UserSearch id={id} name={name} onChange={onChange} required={required} style={label ? { position: 'absolute', left: 'var(--align-input)' } : {}} value={value} />
@@ -130,4 +131,12 @@ export const FormSelect: FC<{
 }> = ({ id, class: className, name, label, options, onChange = () => {}, ref }) => <div class={className} style={{ height: '50px', position: 'relative' }}>
 	{label && <label for={id} style={{ position: 'absolute', left: '10px' }}><strong>{label}</strong></label>}
 	<Select id={id} ref={ref} name={name} style={{ position: 'absolute', left: 'var(--align-input)' }} onChange={onChange} options={options} />
+</div>;
+export const FormDatetimeInput: FC<{
+	name?: string,
+	label?: string | JSX.Element,
+	value?: string | null
+}> = ({ name, label, value }) => <div style={{ height: '50px', position: 'relative' }}>
+	{label && <label style={{ position: 'absolute', left: '10px' }}><strong>{label}</strong></label>}
+	<DatetimeInput name={name} style={{ position: 'absolute', left: 'var(--align-input)' }} value={value} />
 </div>;

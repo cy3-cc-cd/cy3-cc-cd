@@ -319,7 +319,8 @@ export default {
 	admin: {
 		name: 'Admin',
 		domainRenew: 'Domain Renew',
-		ticketQuickReply: 'Quick Replies for Tickets'
+		ticketQuickReply: 'Quick Replies for Tickets',
+		accessLog: 'Access Log'
 	},
 	error: {
 		somethingWentWrong: 'Something went wrong',
@@ -346,6 +347,12 @@ export default {
 		emailUsed: 'This email has been used.',
 		verifyFailed: 'Verification failed'
 	},
+	http: {
+		ip: 'IP Address',
+		method: 'Method',
+		path: 'Path',
+	},
+	guest: 'Guest',
 	id: 'ID',
     title: 'Title',
     content: 'Content',
@@ -437,6 +444,8 @@ export default {
 	comment: 'Comment',
 	score: 'Score',
 	time: 'Time',
+	timeStart: 'Start Time',
+	timeEnd: 'End Time',
 	memory: 'Memory',
 	unknown: 'Unknown',
 	public: 'Public',

@@ -20,6 +20,7 @@ export const AdminLayout: FC<PropsWithChildren<{}>> = ({ children }) => {
 		{ label: t('home.name'), href: '/admin/home', candidates: ['/admin'] },
 		{ label: t('admin.domainRenew'), href: '/admin/domain-renew' },
 		{ label: t('home.checkIn.name'), href: '/admin/check-in' },
-		{ label: t('admin.ticketQuickReply'), href: '/admin/ticket-quick-reply' }
+		{ label: t('admin.ticketQuickReply'), href: '/admin/ticket-quick-reply' },
+		{ label: t('admin.accessLog'), href: '/admin/access-log' },
 	]} title={<Card><h1>{t('admin.name')}</h1></Card>}>{children}</TabMenu>;
 };
