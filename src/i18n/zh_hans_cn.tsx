@@ -182,6 +182,28 @@ export default {
 		removeThisTestCase: '移除该测试点',
 		manageTheFilesForThisProblem: '管理该题文件'
 	},
+	team: {
+		name: '团队',
+		list: '团队列表',
+		post: '创建团队',
+		edit: '编辑团队',
+		teamName: '团队名称',
+		description: '团队简介',
+		creator: '创建者',
+		members: '成员',
+		problems: '题目',
+		memberCount: '成员数量',
+		problemCount: '题目数量',
+		addMember: '添加成员',
+		removeMember: '移除成员',
+		leaveTeam: '退出团队',
+		addProblem: '添加题目',
+		removeProblem: '移除题目',
+		joinedAt: '加入时间',
+		noTeams: '暂无团队。',
+		noMembers: '暂无成员。',
+		noProblems: '暂无题目。'
+	},
 	record: {
 		list: '评测记录列表',
 		name: '评测记录',

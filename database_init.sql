@@ -239,3 +239,34 @@ CREATE INDEX IF NOT EXISTS idx_private_messages_sender_receiver_created_at ON pr
 CREATE INDEX IF NOT EXISTS idx_private_messages_receiver_read ON private_messages(receiver, read);
 CREATE INDEX IF NOT EXISTS idx_judgement_type ON judgement (type);
 CREATE INDEX IF NOT EXISTS idx_judgement_created_at ON judgement (created_at DESC);
+CREATE TABLE IF NOT EXISTS team (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    uid INTEGER NOT NULL,
+    name TEXT NOT NULL,
+    description TEXT NOT NULL DEFAULT '',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (uid) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS team_member (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    team_id INTEGER NOT NULL,
+    uid INTEGER NOT NULL,
+    joined_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (team_id, uid),
+    FOREIGN KEY (team_id) REFERENCES team(id),
+    FOREIGN KEY (uid) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS team_problem (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    team_id INTEGER NOT NULL,
+    pid INTEGER NOT NULL,
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (team_id, pid),
+    FOREIGN KEY (team_id) REFERENCES team(id),
+    FOREIGN KEY (pid) REFERENCES problem(id)
+);
+CREATE INDEX IF NOT EXISTS idx_team_created_at ON team(created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_team_member_team_id ON team_member(team_id);
+CREATE INDEX IF NOT EXISTS idx_team_member_uid ON team_member(uid);
+CREATE INDEX IF NOT EXISTS idx_team_problem_team_id ON team_problem(team_id);
+CREATE INDEX IF NOT EXISTS idx_team_problem_pid ON team_problem(pid);

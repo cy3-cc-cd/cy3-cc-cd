@@ -140,6 +140,10 @@ const routes = defineRoutes(route => [
 	route('/problem/:id{\\d+}', lazyPage(() => import('./pages/problem/detail').then(module => module.ProblemDetail))),
 	route('/problem/:id{\\d+}/submit', lazyPage(() => import('./pages/problem/submit').then(module => module.ProblemSubmit))),
 	route('/problem/:id{\\d+}/edit', lazyPage(() => import('./pages/problem/edit').then(module => module.ProblemEdit))),
+	route('/team', lazyPage(() => import('./pages/team/list').then(module => module.TeamList))),
+	route('/team/post', lazyPage(() => import('./pages/team/post').then(module => module.TeamPost))),
+	route('/team/:id{\\d+}', lazyPage(() => import('./pages/team/detail').then(module => module.TeamDetail))),
+	route('/team/:id{\\d+}/edit', lazyPage(() => import('./pages/team/edit').then(module => module.TeamEdit))),
 	route('/record', lazyPage(() => import('./pages/record/list').then(module => module.RecordList))),
 	route('/record/:id{\\d+}', lazyPage(() => import('./pages/record/detail').then(module => module.RecordDetail))),
 	route('/feed', lazyPage(() => import('./pages/feed').then(module => module.default))),
@@ -462,6 +466,10 @@ const Nav: FC<{}> = () => {
 		<p><A href='/problem'>
 			<i class='fa-solid fa-book'></i>
 			<span class='sidebarTitle'>{t('problem.list')}</span>
+		</A></p>
+		<p><A href='/team'>
+			<i class='fa-solid fa-users'></i>
+			<span class='sidebarTitle'>{t('team.list')}</span>
 		</A></p>
 		<p><A href='/record'>
 			<i class='fa-solid fa-chart-pie'></i>

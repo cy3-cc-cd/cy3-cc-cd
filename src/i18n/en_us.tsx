@@ -180,6 +180,28 @@ export default {
 		removeThisTestCase: 'Remove This Test Case',
 		manageTheFilesForThisProblem: 'Manage the files for this problem'
 	},
+	team: {
+		name: 'Team',
+		list: 'Team List',
+		post: 'Create Team',
+		edit: 'Edit Team',
+		teamName: 'Team Name',
+		description: 'Description',
+		creator: 'Creator',
+		members: 'Members',
+		problems: 'Problems',
+		memberCount: 'Member Count',
+		problemCount: 'Problem Count',
+		addMember: 'Add Member',
+		removeMember: 'Remove Member',
+		leaveTeam: 'Leave Team',
+		addProblem: 'Add Problem',
+		removeProblem: 'Remove Problem',
+		joinedAt: 'Joined at',
+		noTeams: 'No teams yet.',
+		noMembers: 'No members yet.',
+		noProblems: 'No problems yet.'
+	},
 	record: {
 		list: 'Record List',
 		name: 'Record Detail',
